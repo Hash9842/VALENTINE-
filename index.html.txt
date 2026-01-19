@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashaf ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ff8fab, #ff4d6d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+  color: white;
+}
+
+.container {
+  width: 92%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(14px);
+  border-radius: 30px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  animation: fadeIn 2s ease;
+}
+
+h1 {
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+}
+
+img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
+  margin: 20px 0;
+}
+
+#poem {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  min-height: 260px;
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 10px;
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.read, .yes {
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+.no {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp 6s linear infinite;
+}
+
+.ring {
+  font-size: 70px;
+  animation: glow 2s infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 10px gold; }
+  50% { text-shadow: 0 0 30px gold; }
+  100% { text-shadow: 0 0 10px gold; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="box">
+  <h1>Kashaf ❤️</h1>
+  <p>There’s something my heart has been waiting to say.</p>
+
+  <img src="photo.jpg" alt="Us">
+
+  <button class="read" onclick="start()">Read My Heart</button>
+
+  <div id="poem"></div>
+</div>
+
+<script>
+const poemText = `
+I didn’t fall for you all at once, Kashaf,
+I fell in the quiet moments—
+Where your smile felt like home
+Before I knew I was searching for one.
+
+You became my calm in chaos,
+My warmth when the world felt cold,
+The reason tomorrow
+Always feels worth believing in.
+
+If love were a language,
+My soul learned it by knowing yours,
+And every heartbeat since
+Has softly spoken your name.
+
+So here I stand, heart unguarded,
+With no promise greater than forever trying—
+Kashaf…
+Will you be my Valentine? ❤️
+`;
+
+let index = 0;
+
+function start() {
+  document.getElementById("music").play();
+  typePoem();
+  createHearts();
+}
+
+function typePoem() {
+  if (index < poemText.length) {
+    document.getElementById("poem").innerHTML += poemText.charAt(index);
+    index++;
+    setTimeout(typePoem, 45);
+  } else {
+    showButtons();
+  }
+}
+
+function showButtons() {
+  document.getElementById("poem").innerHTML += `
+  <br><br>
+  <button class="yes" onclick="yes()">YES 💖</button>
+  <button class="no" onmouseover="moveNo()">NO 🙈</button>
+  `;
+}
+
+function yes() {
+  document.getElementById("box").innerHTML = `
+    <h1>She Said YES 😭❤️</h1>
+    <div class="ring">💍</div>
+    <p>
+      Kashaf, this ring is only a symbol—
+      My heart has already chosen you.
+      <br><br>
+      Today, tomorrow, and always…
+      It’s you. 💐
+    </p>
+  `;
+  createHearts();
+}
+
+function moveNo() {
+  const btn = document.querySelector('.no');
+  btn.style.transform =
+    'translate(' + (Math.random()*200-100) + 'px,' +
+    (Math.random()*200-100) + 'px)';
+}
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 22 + 14 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 350);
+}
+</script>
+
+</body>
+</html>
